@@ -15,6 +15,14 @@ const BASE_URL = "https://api.digiflazz.com/v1";
 function md5(value) {
   return crypto.createHash("md5").update(value).digest("hex");
 }
+function requireAppToken(req, res, next) {
+  const expected = process.env.PULSAFA_API_TOKEN;
+  const supplied = (req.headers.authorization || "").replace(/^Bearer\\s+/i, "");
+  if (!expected || supplied !== expected) {
+    return res.status(401).json({ success: false, message: "Akses tidak diizinkan." });
+  }
+  next();
+}
 function requireCredentials(req, res, next) {
   if (!USERNAME || !API_KEY) {
     return res.status(503).json({
@@ -71,7 +79,7 @@ app.get("/api/products", requireCredentials, async (req, res) => {
 });
 
 // Create a prepaid transaction. The app must send its own unique refId.
-app.post("/api/transactions", requireCredentials, async (req, res) => {
+app.post("/api/transactions", requireAppToken, requireCredentials, async (req, res) => {
   const { buyerSkuCode, customerNo, refId } = req.body || {};
   if (!buyerSkuCode || !customerNo || !refId ||
       !/^[A-Za-z0-9_-]{6,50}$/.test(String(refId))) {
