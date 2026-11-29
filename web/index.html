@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0756c9"><title>PULSAFA — Pulsa & Paket Data</title>
+<style>
+:root{--blue:#0756c9;--blue2:#0d75ee;--ink:#14233b;--muted:#718096;--bg:#f3f7fc;--line:#e6edf6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#0648ad,#1685f8);color:white;padding:20px 18px 25px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:22px;font-weight:850;letter-spacing:1px}.tag{font-size:11px;opacity:.85}.wallet{background:#ffffff20;border:1px solid #ffffff35;padding:9px 12px;border-radius:14px;font-size:12px}
+h1{font-size:21px;line-height:1.25;margin:25px 0 6px}.sub{font-size:13px;opacity:.88}
+main{max-width:680px;margin:auto;padding:0 16px 90px}.search{margin-top:-17px;background:white;border-radius:15px;padding:13px 15px;box-shadow:0 7px 22px #19365b12;display:flex;gap:9px}.search input{border:0;outline:0;width:100%;font-size:14px}
+.section{display:flex;align-items:center;justify-content:space-between;margin:23px 2px 12px}.section strong{font-size:16px}.section small{color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.tile{border:1px solid var(--line);background:white;border-radius:15px;padding:13px 4px;text-align:center;font-size:11px;font-weight:650}.tile .ico{font-size:23px;display:block;margin-bottom:5px}
+.notice{margin-top:16px;padding:12px 14px;background:#eaf3ff;border:1px solid #d4e6ff;border-radius:13px;color:#24558f;font-size:12px;line-height:1.5}
+.products{display:grid;gap:10px}.product{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}.product b{display:block;font-size:14px}.product small{color:var(--muted);font-size:11px}.price{font-weight:800;color:var(--blue);font-size:14px;white-space:nowrap}.buy{display:block;margin-top:7px;border:0;border-radius:9px;background:var(--blue);color:white;padding:8px 13px;font-weight:700;font-size:12px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));font-size:11px;color:var(--muted)}footer span:first-child{color:var(--blue);font-weight:800}
+.modal{display:none;position:fixed;inset:0;background:#0b1d35a6;align-items:end;justify-content:center;padding:16px}.sheet{background:white;width:min(100%,520px);border-radius:20px;padding:20px}.sheet h3{margin:0 0 7px}.sheet p{font-size:13px;color:var(--muted);line-height:1.5}.sheet input{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;margin:8px 0 12px;font-size:15px}.sheet button{width:100%;padding:13px;border:0;border-radius:11px;background:var(--blue);color:white;font-weight:750}.close{background:#eef3fa!important;color:var(--ink)!important;margin-top:8px}
+@media(min-width:600px){header{padding-left:max(20px,calc((100% - 640px)/2));padding-right:max(20px,calc((100% - 640px)/2))}}
+</style></head>
+<body>
+<header><div class="top"><div><div class="brand">PULSAFA</div><div class="tag">PULSA • DATA • DIGITAL</div></div><div class="wallet">👛 Saldo: <b>Rp 0</b></div></div><h1>Semua kebutuhan digital,<br>lebih mudah di PULSAFA.</h1><div class="sub">Pilih produk favoritmu dan isi nomor tujuan.</div></header>
+<main>
+<div class="search">🔎 <input id="search" placeholder="Cari pulsa, paket data, Kuota Akrab..." oninput="render()"></div>
+<div class="section"><strong>Kategori Produk</strong><small>Pilih layanan</small></div>
+<div class="tiles"><div class="tile" onclick="pick('Pulsa')"><span class="ico">📱</span>Pulsa</div><div class="tile" onclick="pick('Paket Data')"><span class="ico">🌐</span>Paket Data</div><div class="tile" onclick="pick('Kuota Akrab')"><span class="ico">👨‍👩‍👧‍👦</span>Kuota Akrab</div><div class="tile" onclick="pick('Token PLN')"><span class="ico">⚡</span>Token PLN</div></div>
+<div class="notice"><b>Mode pratinjau</b><br>Ini tampilan awal aplikasi. Harga dan produk di bawah hanya contoh, belum terhubung ke transaksi Digiflazz.</div>
+<div class="section"><strong id="listTitle">Produk Populer</strong><small>Contoh katalog</small></div><div class="products" id="products"></div>
+</main>
+<footer><span>⌂ Beranda</span><span>▦ Riwayat</span><span>♡ Bantuan</span><span>♙ Akun</span></footer>
+<div class="modal" id="modal"><div class="sheet"><h3 id="modalTitle">Beli Produk</h3><p id="modalDesc">Masukkan nomor tujuan untuk melanjutkan.</p><input id="phone" inputmode="numeric" placeholder="Nomor HP / ID pelanggan"><button onclick="demoOrder()">Lanjutkan (Pratinjau)</button><button class="close" onclick="closeModal()">Tutup</button></div></div>
+<script>
+const items=[
+{name:'Pulsa Telkomsel 10.000',cat:'Pulsa',desc:'Pulsa reguler • Telkomsel',price:'Rp 12.000'},
+{name:'Pulsa XL 10.000',cat:'Pulsa',desc:'Pulsa reguler • XL',price:'Rp 12.000'},
+{name:'Paket Data 5 GB',cat:'Paket Data',desc:'Masa aktif sesuai produk operator',price:'Rp 25.000'},
+{name:'Paket Data 10 GB',cat:'Paket Data',desc:'Masa aktif sesuai produk operator',price:'Rp 42.000'},
+{name:'Kuota Akrab',cat:'Kuota Akrab',desc:'Paket keluarga • contoh katalog',price:'Rp 60.000'},
+{name:'Token PLN 20.000',cat:'Token PLN',desc:'Token listrik prabayar • contoh',price:'Rp 22.000'}
+];let category='Semua',selected=null;
+function render(){const q=document.getElementById('search').value.toLowerCase();const list=items.filter(x=>(category==='Semua'||x.cat===category)&&(x.name+' '+x.desc).toLowerCase().includes(q));document.getElementById('listTitle').textContent=category==='Semua'?'Produk Populer':category;document.getElementById('products').innerHTML=list.map((x)=>'<div class="product"><div><b>'+x.name+'</b><small>'+x.desc+'</small></div><div style="text-align:right"><div class="price">'+x.price+'</div><button class="buy" onclick="buy('+items.indexOf(x)+')">Pilih</button></div></div>').join('')||'<div class="notice">Produk tidak ditemukan.</div>'}
+function pick(c){category=c;render();document.getElementById('listTitle').scrollIntoView({behavior:'smooth',block:'center'})}
+function buy(i){selected=items[i];document.getElementById('modalTitle').textContent=selected.name;document.getElementById('modalDesc').textContent=selected.price+' • '+selected.desc;document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+function demoOrder(){const n=document.getElementById('phone').value.trim();if(n.length<5){alert('Masukkan nomor tujuan terlebih dahulu.');return}alert('Ini hanya pratinjau. Pesanan belum dikirim dan tidak ada transaksi atau pembayaran.');closeModal()}
+render();
+</script></body></html>
